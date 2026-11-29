@@ -83,13 +83,13 @@ def bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE):
 
 tools = utils.Utils()
 
-D = 3
+D = 2
 FILE = "./assets/images/"
 SECRET_LIST = sorted(listdir(FILE + "/secret"))
 COVER_LIST = sorted(listdir(FILE + "/cover"))
-MODE = [18, 9, 6.5, 5, 4, 3]
+MODE = [-1, 8.5, 6, 4.5, -1, -1]
 WSME_MODE = [-1, 100, 20.0, 4.7, -1, -1]
-NB_IMAGE = 1
+NB_IMAGE = 50
 
 gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 38, wmse = WSME_MODE[D - 1])
 
