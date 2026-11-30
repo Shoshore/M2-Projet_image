@@ -83,20 +83,20 @@ def bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE):
 
 tools = utils.Utils()
 
-D = 2
+D = 5
 FILE = "./assets/images/"
 SECRET_LIST = sorted(listdir(FILE + "/secret"))
 COVER_LIST = sorted(listdir(FILE + "/cover"))
-MODE = [-1, 8.5, 6, 4.5, -1, -1]
-WSME_MODE = [-1, 100, 20.0, 4.7, -1, -1]
+MODE = [-1, 8.5, 6, 4.5, 3.5, -1]
+WSME_MODE = [-1, 100, 20.0, 4.7, 0.9, -1]
 NB_IMAGE = 50
 
-gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 38, wmse = WSME_MODE[D - 1])
+gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 40, wmse = WSME_MODE[D - 1])
 
 # cover = Image.open(FILE + "/cover/" + COVER_LIST[0]).convert("RGB")
 # w, h = cover.size
 # print("chan acc :", gan.measure_channel_acc(cover, h, w))
 
-# gan.trainning(resume = True)
+# gan.trainning(resume = False)
 bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE)
 
