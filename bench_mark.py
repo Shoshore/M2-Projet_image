@@ -5,8 +5,7 @@ from os import listdir
 from os.path import splitext, join
 from math import sqrt
 
-def redim(secret_img, cover_w, cover_h, MODE):
-    ratio = MODE[D - 1]
+def redim(secret_img, cover_w, cover_h, ratio):
     sw, sh = secret_img.size
     target_pixels = (cover_w * cover_h) / ratio
     scale = sqrt(target_pixels / (sw * sh))
@@ -43,7 +42,7 @@ def bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE):
         secret_path = join(secret_name)
         secret_img = Image.open(FILE + "/secret/" + secret_path).convert("RGB")
 
-        secret_redim_img = redim(secret_img, cover_w, cover_h, MODE)
+        secret_redim_img = redim(secret_img, cover_w, cover_h, MODE[D - 1])
 
         stego_img, infos = gan.hide_adaptive(cover_img, secret_redim_img, cover_h, cover_w, filename = stego_out_name)
         print("Tour : ", i, " / ", NB_IMAGE)
@@ -80,7 +79,6 @@ def bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE):
                     spam_cover, spam_stego,
                     crm_cover, crm_stego)
 
-
 tools = utils.Utils()
 
 D = 5
@@ -93,10 +91,21 @@ NB_IMAGE = 50
 
 gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 40, wmse = WSME_MODE[D - 1])
 
-# cover = Image.open(FILE + "/cover/" + COVER_LIST[0]).convert("RGB")
-# w, h = cover.size
+cover = Image.open(FILE + "/cover/" + COVER_LIST[0]).convert("RGB")
+secret = Image.open(FILE + "/secret/" + SECRET_LIST[0]).convert("RGB")
+w, h = cover.size
+for i in range(2, 6, 1):
+    d = i
+    gan.set_d(d)
+    tmp_secret = redim(secret_img=secret, cover_w=w , cover_h=h, ratio=MODE[d - 1])
+    stego_img, info = gan.hide_adaptive(cover, tmp_secret, h, w, filename=f"oui_{i}.png")
+           
+    if stego_img == None:
+        print("refus")
+        continue
+
 # print("chan acc :", gan.measure_channel_acc(cover, h, w))
 
 # gan.trainning(resume = False)
-bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE)
+# bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE)
 
