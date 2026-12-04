@@ -81,31 +81,30 @@ def bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE):
 
 tools = utils.Utils()
 
-D = 5
+D = 6
 FILE = "./assets/images/"
 SECRET_LIST = sorted(listdir(FILE + "/secret"))
 COVER_LIST = sorted(listdir(FILE + "/cover"))
-MODE = [-1, 8.5, 6, 4.5, 3.5, -1]
-WSME_MODE = [-1, 100, 20.0, 4.7, 0.9, -1]
+MODE = [-1, 8.5, 6, 4.5, 3.5, 3.3]
+WSME_MODE = [-1, 100, 20.0, 4.7, 0.9, 0.2]
 NB_IMAGE = 50
 
-gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 40, wmse = WSME_MODE[D - 1])
+gan = stegano_gan.Stegano_gan(D = D, not_train = True, max_epoch = 70, wmse = WSME_MODE[D - 1])
 
-cover = Image.open(FILE + "/cover/" + COVER_LIST[0]).convert("RGB")
-secret = Image.open(FILE + "/secret/" + SECRET_LIST[0]).convert("RGB")
-w, h = cover.size
-for i in range(2, 6, 1):
-    d = i
-    gan.set_d(d)
-    tmp_secret = redim(secret_img=secret, cover_w=w , cover_h=h, ratio=MODE[d - 1])
-    stego_img, info = gan.hide_adaptive(cover, tmp_secret, h, w, filename=f"oui_{i}.png")
+# cover = Image.open(FILE + "/cover/" + COVER_LIST[0]).convert("RGB")
+# secret = Image.open(FILE + "/secret/" + SECRET_LIST[0]).convert("RGB")
+# w, h = cover.size
+# for i in range(2, 6, 1):
+#     d = i
+#     gan.set_d(d)
+#     tmp_secret = redim(secret_img=secret, cover_w=w , cover_h=h, ratio=MODE[d - 1])
+#     stego_img, info = gan.hide_adaptive(cover, tmp_secret, h, w, filename=f"oui_{i}.png")
            
-    if stego_img == None:
-        print("refus")
-        continue
-
+#     if stego_img == None:
+#         print("refus")
+#         continue
 # print("chan acc :", gan.measure_channel_acc(cover, h, w))
 
-# gan.trainning(resume = False)
-# bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE)
+# gan.trainning(resume = True)
+bench(tools, gan, FILE, SECRET_LIST, COVER_LIST, MODE, NB_IMAGE)
 
